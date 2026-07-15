@@ -1,0 +1,13 @@
+{
+  "name": "wwatch-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Poll a JSON-RPC endpoint and print balance deltas for one address.",
+  "author": "imka91",
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "check": "node --experimental-strip-types --check src/balance.ts && node --experimental-strip-types --check src/rpc.ts && node --experimental-strip-types --check src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  }
+}
