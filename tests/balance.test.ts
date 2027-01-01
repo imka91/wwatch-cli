@@ -28,6 +28,14 @@ test('formats wei at six decimals', () => {
   assert.equal(formatUnits(5n, 0, 0), '5');
 });
 
+test('formats large balances without precision loss', () => {
+  assert.equal(formatUnits(123456789012345678901234567890n), '123456789012.345678');
+});
+
+test('rejects precision outside range', () => {
+  assert.throws(() => formatUnits(1n, 18, 19), /precision/);
+});
+
 test('formats positive, negative, and zero deltas', () => {
   assert.equal(formatDelta(500000000000000000n), '+0.500000');
   assert.equal(formatDelta(-500000000000000000n), '-0.500000');
