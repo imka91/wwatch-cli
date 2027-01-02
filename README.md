@@ -43,7 +43,7 @@ JSON output:
 {"address":"0xabc","wei":"1234500000000000000","eth":"1.234500","block":100,"deltaWei":"0","deltaEth":"0.000000"}
 ```
 
-The client calls `eth_getBalance` and `eth_blockNumber`. The first reading has a zero delta. A delta compares the current reading with the previous successful poll.
+The client calls `eth_getBalance` and `eth_blockNumber`. A stub RPC endpoint must answer both methods. The first reading has a zero delta. A delta compares the current reading with the previous successful poll.
 
 ## Exit codes
 
